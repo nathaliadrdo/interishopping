@@ -28,7 +28,8 @@ class BarChartView @JvmOverloads constructor(c: Context, a: AttributeSet? = null
         texto.textSize = dp(12f); texto.color = corTexto
         val n = dados.size.coerceAtLeast(1)
         val areaTexto = dp(22f)
-        val alturaMax = height - areaTexto - dp(6f)
+        val topo = dp(18f)
+        val alturaMax = height - areaTexto - dp(6f) - topo
         val maximo = (dados.maxOrNull() ?: 0.0).takeIf { it > 0 } ?: 1.0
         val fatia = width.toFloat() / n
         val largura = fatia * 0.52f
@@ -37,9 +38,10 @@ class BarChartView @JvmOverloads constructor(c: Context, a: AttributeSet? = null
             val cx = fatia * i + fatia / 2
             val h = (dados[i] / maximo * alturaMax).toFloat().coerceAtLeast(dp(4f))
             barra.color = if (i == idxMax && dados[i] > 0) corForte else corSuave
-            val r = RectF(cx - largura / 2, alturaMax - h + dp(6f), cx + largura / 2, alturaMax + dp(6f))
+            val r = RectF(cx - largura / 2, topo + alturaMax - h + dp(6f), cx + largura / 2, topo + alturaMax + dp(6f))
             canvas.drawRoundRect(r, dp(8f), dp(8f), barra)
             canvas.drawText(rotulos.getOrElse(i) { "" }, cx, height - dp(4f), texto)
+            if (dados[i] > 0) canvas.drawText(String.format("%.0f", dados[i]), cx, r.top - dp(4f), texto)
         }
     }
 }

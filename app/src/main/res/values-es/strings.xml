@@ -139,4 +139,16 @@
     <string name="cd_grafico_semana">Gráfico de barras con las ventas de los últimos 7 días</string>
     <string name="cd_grafico_status">Gráfico de anillo con los pedidos por estado</string>
     <string name="cd_andamento" formatted="true">Avance del pedido: %1$s</string>
+    <string name="msg_estoque_produto">Stock insuficiente de %1$s: quedan %2$d unidad(es). Reduzca la cantidad.</string>
+    <string name="msg_nao_encontrado">Elemento no encontrado. Puede haber sido eliminado; vuelva y actualice la pantalla.</string>
+    <string name="inicio_grafico_legenda">Valor vendido por día en los últimos 7 días. La barra más oscura es el mejor día.</string>
+    <string name="inicio_rosca_legenda">Cuántos pedidos hay en cada etapa. El número del centro es el total.</string>
+    <string name="dlg_revisar_titulo">Revise el pedido</string>
+    <string name="revisar_cliente">Cliente: %1$s (%2$s)</string>
+    <string name="btn_confirmar_salvar">Confirmar y guardar</string>
+    <string name="btn_corrigir">Corregir</string>
+    <string name="dlg_descartar_titulo">¿Salir sin guardar?</string>
+    <string name="dlg_descartar_msg">Lo que completó en esta pantalla se perderá.</string>
+    <string name="btn_descartar">Salir</string>
+    <string name="btn_continuar_editando">Seguir editando</string>
 </resources>

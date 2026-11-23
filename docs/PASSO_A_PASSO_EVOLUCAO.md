@@ -104,3 +104,17 @@ Primeiro foi feita uma **prévia de design** (Início, Pedidos, Catálogo, Detal
 ## O que ainda não está feito
 
 Autenticação por token (JWT); bloqueio após tentativas de login erradas; recuperação de senha; envio automático pela API oficial do WhatsApp; fontes Bricolage Grotesque e Figtree dentro do app (usa a fonte padrão do Android); logotipo; testes automatizados; execução e prints reais das telas novas (dependem de rodar o app).
+
+## Etapa 4: melhorias a partir dos testes com usuários
+
+Os testes (3 stakeholders com SUS e 10 pessoas com escala Likert) apontaram cinco pontos. Cada um virou uma mudança no código:
+
+| O que os usuários disseram | O que foi feito | Arquivos |
+|---|---|---|
+| "Os gráficos precisariam de legenda mais clara" / "não explicaram os totais" | Texto explicativo abaixo do gráfico de barras e da rosca; valor em reais em cima de cada barra; porcentagem em cada item da legenda | `activity_inicio.xml`, `ChartViews.kt`, `InicioActivity.kt` |
+| "Gostaria de mensagens mais específicas ao errar" | A API informa o produto e o estoque disponível; o app mostra "Estoque insuficiente de Bolo: restam 2 unidade(s)"; erro 404 ganhou mensagem própria | `criar_pedido.php`, `Api.kt` |
+| "Queria revisar um pedido antes de confirmar" | Antes de salvar, abre a tela "Revise o pedido" com cliente, itens, entrega, desconto, pagamento e total; botões "Confirmar e salvar" e "Corrigir" | `NovoPedidoActivity.kt` |
+| "Queria voltar sem perder o que preenchi" | Ao voltar (seta ou botão do aparelho) com dados preenchidos, o app pergunta "Sair sem salvar?" | `NovoPedidoActivity.kt`, `ProdutoFormActivity.kt` |
+| "Textos e ícones poderiam ter mais destaque" | Textos pequenos passaram de 12sp para 13sp, inclusive na barra de navegação | layouts e `themes.xml` |
+
+Todos os textos novos existem em português, inglês e espanhol.

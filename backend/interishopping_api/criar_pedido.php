@@ -38,11 +38,11 @@ try {
         $pid = (int)($it['produto_id'] ?? 0);
         $qtd = (int)($it['quantidade'] ?? 0);
         if ($pid <= 0 || $qtd <= 0) { $db->rollBack(); json_out(['error' => 'Item inválido'], 400); }
-        $p = $db->prepare('SELECT preco, estoque FROM produto WHERE id = :id AND usuario_id = :u AND ativo = 1 FOR UPDATE');
+        $p = $db->prepare('SELECT nome, preco, estoque FROM produto WHERE id = :id AND usuario_id = :u AND ativo = 1 FOR UPDATE');
         $p->execute(['id' => $pid, 'u' => $uid]);
         $prod = $p->fetch();
         if (!$prod) { $db->rollBack(); json_out(['error' => 'Produto não encontrado'], 400); }
-        if ((int)$prod['estoque'] < $qtd) { $db->rollBack(); json_out(['error' => 'Estoque insuficiente'], 409); }
+        if ((int)$prod['estoque'] < $qtd) { $db->rollBack(); json_out(['error' => 'Estoque insuficiente', 'produto' => $prod['nome'], 'disponivel' => (int)$prod['estoque']], 409); }
         $subtotal += (float)$prod['preco'] * $qtd;
         $linhas[] = ['pid' => $pid, 'qtd' => $qtd, 'preco' => $prod['preco']];
     }

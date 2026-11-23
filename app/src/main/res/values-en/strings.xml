@@ -139,4 +139,16 @@
     <string name="cd_grafico_semana">Bar chart with sales in the last 7 days</string>
     <string name="cd_grafico_status">Donut chart with orders by status</string>
     <string name="cd_andamento" formatted="true">Order progress: %1$s</string>
+    <string name="msg_estoque_produto">Not enough stock of %1$s: %2$d unit(s) left. Lower the quantity.</string>
+    <string name="msg_nao_encontrado">Item not found. It may have been deleted; go back and refresh.</string>
+    <string name="inicio_grafico_legenda">Amount sold per day over the last 7 days. The darkest bar is the best day.</string>
+    <string name="inicio_rosca_legenda">How many orders are in each stage. The number in the middle is the total.</string>
+    <string name="dlg_revisar_titulo">Review the order</string>
+    <string name="revisar_cliente">Customer: %1$s (%2$s)</string>
+    <string name="btn_confirmar_salvar">Confirm and save</string>
+    <string name="btn_corrigir">Edit</string>
+    <string name="dlg_descartar_titulo">Leave without saving?</string>
+    <string name="dlg_descartar_msg">What you filled in on this screen will be lost.</string>
+    <string name="btn_descartar">Leave</string>
+    <string name="btn_continuar_editando">Keep editing</string>
 </resources>

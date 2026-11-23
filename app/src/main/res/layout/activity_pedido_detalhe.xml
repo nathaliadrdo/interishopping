@@ -306,6 +306,6 @@
             android:gravity="center"
             android:text="@string/dica_whats"
             android:textColor="@color/texto_secundario"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>

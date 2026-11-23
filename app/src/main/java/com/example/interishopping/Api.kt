@@ -165,12 +165,20 @@ object Validar {
     fun numero(s: String?): Double = s?.toDoubleOrNull() ?: 0.0
 }
 
-fun <T> Response<T>.mensagemErro(ctx: Context): String = when (code()) {
-    401 -> ctx.getString(R.string.msg_login_invalido)
-    409 -> if (errorBody()?.string().orEmpty().contains("Estoque", ignoreCase = true))
-        ctx.getString(R.string.msg_estoque_insuficiente) else ctx.getString(R.string.msg_email_existente)
-    400 -> ctx.getString(R.string.msg_dados_invalidos)
-    else -> ctx.getString(R.string.msg_erro_servidor, code())
+fun <T> Response<T>.mensagemErro(ctx: Context): String {
+    val corpo = try { org.json.JSONObject(errorBody()?.string().orEmpty()) } catch (e: Exception) { org.json.JSONObject() }
+    val erro = corpo.optString("error")
+    return when (code()) {
+        401 -> ctx.getString(R.string.msg_login_invalido)
+        409 -> when {
+            corpo.has("produto") -> ctx.getString(R.string.msg_estoque_produto, corpo.optString("produto"), corpo.optInt("disponivel"))
+            erro.contains("Estoque", ignoreCase = true) -> ctx.getString(R.string.msg_estoque_insuficiente)
+            else -> ctx.getString(R.string.msg_email_existente)
+        }
+        404 -> ctx.getString(R.string.msg_nao_encontrado)
+        400 -> ctx.getString(R.string.msg_dados_invalidos)
+        else -> ctx.getString(R.string.msg_erro_servidor, code())
+    }
 }
 
 fun <T> Call<T>.executar(ctx: Context, onOk: (T) -> Unit, onFim: () -> Unit = {}) {

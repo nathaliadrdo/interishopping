@@ -45,7 +45,8 @@ class InicioActivity : AppCompatActivity() {
         findViewById<DonutChartView>(R.id.graficoStatus).definir(qtds, cores)
         listOf(R.id.legPendente, R.id.legProducao, R.id.legACaminho, R.id.legFinalizado).forEachIndexed { i, id ->
             val tv = findViewById<TextView>(id)
-            tv.text = "${getString(StatusPedido.values()[i].rotulo)}: ${qtds[i]}"
+            val pct = if (qtds.sum() > 0) qtds[i] * 100 / qtds.sum() else 0
+            tv.text = "${getString(StatusPedido.values()[i].rotulo)}: ${qtds[i]} ($pct%)"
             val bolinha = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(cores[i]); setSize(dpPx(10), dpPx(10)) }
             tv.setCompoundDrawablesRelativeWithIntrinsicBounds(bolinha, null, null, null)
         }

@@ -26,7 +26,10 @@ class NovoPedidoActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_novo_pedido)
-        findViewById<TextView>(R.id.tvVoltar).setOnClickListener { finish() }
+        findViewById<TextView>(R.id.tvVoltar).setOnClickListener { sairComCuidado() }
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = sairComCuidado()
+        })
 
         ApiClient.service.listarProdutos(Session.usuarioId(this), "").executar(this, onOk = { catalogo = it })
 
@@ -108,6 +111,24 @@ class NovoPedidoActivity : AppCompatActivity() {
             else -> getString(R.string.pag_pix)
         }
 
+        val sub = itens.sumOf { Validar.numero(it.first.preco) * it.second }
+        val total = (sub + entrega - desconto).coerceAtLeast(0.0)
+        val resumo = buildString {
+            appendLine(getString(R.string.revisar_cliente, nome, whats))
+            appendLine()
+            itens.forEach { (p, q) -> appendLine("• ${p.nome} × $q = " + Validar.moeda(Validar.numero(p.preco) * q)) }
+            appendLine()
+            appendLine(getString(R.string.hint_entrega) + ": " + Validar.moeda(entrega))
+            if (desconto > 0) appendLine(getString(R.string.hint_desconto) + ": -" + Validar.moeda(desconto))
+            appendLine(getString(R.string.hint_pagamento) + ": " + pagamento)
+            append(getString(R.string.total) + ": " + Validar.moeda(total))
+        }
+        AlertDialog.Builder(this).setTitle(R.string.dlg_revisar_titulo).setMessage(resumo)
+            .setPositiveButton(R.string.btn_confirmar_salvar) { _, _ -> enviar(nome, whats, entrega, desconto, pagamento) }
+            .setNegativeButton(R.string.btn_corrigir, null).show()
+    }
+
+    private fun enviar(nome: String, whats: String, entrega: Double, desconto: Double, pagamento: String) {
         val json = JSONArray().apply { itens.forEach { (p, q) -> put(JSONObject().put("produto_id", p.id).put("quantidade", q)) } }.toString()
 
         val botao = findViewById<MaterialButton>(R.id.btnSalvarPedido)
@@ -119,5 +140,15 @@ class NovoPedidoActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.msg_pedido_salvo, Toast.LENGTH_SHORT).show()
             finish()
         }, onFim = { botao.isEnabled = true })
+    }
+
+    private fun temDados(): Boolean = itens.isNotEmpty() || listOf(R.id.etCliente, R.id.etWhats, R.id.etEntrega, R.id.etDesconto)
+        .any { findViewById<EditText>(it).text.toString().isNotBlank() }
+
+    private fun sairComCuidado() {
+        if (!temDados()) { finish(); return }
+        AlertDialog.Builder(this).setTitle(R.string.dlg_descartar_titulo).setMessage(R.string.dlg_descartar_msg)
+            .setPositiveButton(R.string.btn_descartar) { _, _ -> finish() }
+            .setNegativeButton(R.string.btn_continuar_editando, null).show()
     }
 }

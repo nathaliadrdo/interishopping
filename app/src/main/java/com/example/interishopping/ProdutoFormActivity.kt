@@ -14,8 +14,7 @@ class ProdutoFormActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_produto_form)
 
-        findViewById<TextView>(R.id.tvVoltar).setOnClickListener { finish() }
-
+        
         val id = intent.getIntExtra("id", 0)
         val tilNome = findViewById<TextInputLayout>(R.id.tilNomeProduto)
         val tilPreco = findViewById<TextInputLayout>(R.id.tilPreco)
@@ -33,6 +32,20 @@ class ProdutoFormActivity : AppCompatActivity() {
             etPreco.setText(intent.getStringExtra("preco"))
             etEstoque.setText(intent.getIntExtra("estoque", 0).toString())
         }
+
+        val inicial = listOf(etNome, etCategoria, etPreco, etEstoque).map { it.text?.toString().orEmpty() }
+        val sair = {
+            val atual = listOf(etNome, etCategoria, etPreco, etEstoque).map { it.text?.toString().orEmpty() }
+            if (atual == inicial) finish()
+            else androidx.appcompat.app.AlertDialog.Builder(this).setTitle(R.string.dlg_descartar_titulo)
+                .setMessage(R.string.dlg_descartar_msg)
+                .setPositiveButton(R.string.btn_descartar) { _, _ -> finish() }
+                .setNegativeButton(R.string.btn_continuar_editando, null).show()
+        }
+        findViewById<TextView>(R.id.tvVoltar).setOnClickListener { sair() }
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { sair() }
+        })
 
         btn.setOnClickListener {
             val nome = etNome.text?.toString()?.trim().orEmpty()

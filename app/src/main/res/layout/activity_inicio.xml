@@ -99,6 +99,14 @@
                         android:layout_height="140dp"
                         android:layout_marginTop="12dp"
                         android:contentDescription="@string/cd_grafico_semana" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/inicio_grafico_legenda"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -253,6 +261,14 @@
                             android:textColor="@color/tinta"
                             android:textSize="15sp"
                             android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:text="@string/inicio_rosca_legenda"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/legPendente"
