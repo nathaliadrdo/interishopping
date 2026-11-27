@@ -38,7 +38,32 @@ class NovoPedidoActivity : AppCompatActivity() {
         findViewById<TextInputEditText>(R.id.etEntrega).doAfterTextChanged { atualizarTotais() }
         findViewById<TextInputEditText>(R.id.etDesconto).doAfterTextChanged { atualizarTotais() }
         findViewById<MaterialButton>(R.id.btnSalvarPedido).setOnClickListener { salvar() }
-        atualizarTotais()
+        savedInstanceState?.let { restaurarItens(it) }
+        if (itens.isEmpty()) atualizarTotais() else redesenharItens()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putIntArray("itens_id", itens.map { it.first.id }.toIntArray())
+        outState.putStringArrayList("itens_nome", ArrayList(itens.map { it.first.nome }))
+        outState.putStringArrayList("itens_categoria", ArrayList(itens.map { it.first.categoria.orEmpty() }))
+        outState.putStringArrayList("itens_preco", ArrayList(itens.map { it.first.preco }))
+        outState.putIntArray("itens_estoque", itens.map { it.first.estoque }.toIntArray())
+        outState.putIntArray("itens_qtd", itens.map { it.second }.toIntArray())
+    }
+
+    private fun restaurarItens(estado: Bundle) {
+        val ids = estado.getIntArray("itens_id") ?: return
+        val nomes = estado.getStringArrayList("itens_nome") ?: return
+        val categorias = estado.getStringArrayList("itens_categoria") ?: return
+        val precos = estado.getStringArrayList("itens_preco") ?: return
+        val estoques = estado.getIntArray("itens_estoque") ?: return
+        val qtds = estado.getIntArray("itens_qtd") ?: return
+        if (setOf(ids.size, nomes.size, categorias.size, precos.size, estoques.size, qtds.size).size != 1) return
+        itens.clear()
+        ids.indices.forEach { i ->
+            itens.add(Produto(ids[i], nomes[i], categorias[i].ifEmpty { null }, precos[i], estoques[i]) to qtds[i])
+        }
     }
 
     private fun carregarCatalogo(depois: (() -> Unit)? = null) {

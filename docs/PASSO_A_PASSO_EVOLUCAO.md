@@ -138,3 +138,8 @@ Todos os textos novos existem em português, inglês e espanhol.
 |---|---|
 | O WhatsApp só envia a mensagem de um status já salvo | "Enviar pelo WhatsApp" fica desativado enquanto o status escolhido difere do salvo, com aviso para tocar em "Atualizar status" (`PedidoDetalheActivity.kt`, `activity_pedido_detalhe.xml`) |
 | O faturamento conta só pedidos concluídos | Faturamento do mês, do mês anterior e o gráfico dos 7 dias filtram `status = 'finalizado'` (`dashboard.php`); textos do Início ajustados nos 3 idiomas |
+
+### Correção N1 (2ª revisão de QA)
+| Defeito | Correção | Arquivo |
+|---|---|---|
+| Girar a tela, trocar o tema ou o idioma durante um novo pedido apagava os itens adicionados | Os itens (produto, preço e quantidade) são guardados em `onSaveInstanceState` e restaurados quando a tela é recriada; os totais são recalculados | `NovoPedidoActivity.kt` |
