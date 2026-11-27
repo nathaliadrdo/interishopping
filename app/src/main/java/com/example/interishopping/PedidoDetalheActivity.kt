@@ -43,7 +43,7 @@ class PedidoDetalheActivity : AppCompatActivity() {
         statusSalvo = StatusPedido.deChave(p.status); statusEscolhido = statusSalvo
         findViewById<TextView>(R.id.tvAvatar).text = p.cliente_nome.take(1).uppercase()
         findViewById<TextView>(R.id.tvCliente).text = p.cliente_nome
-        findViewById<TextView>(R.id.tvSub).text = p.cliente_telefone + " · " + getString(R.string.pedido_codigo, p.id)
+        findViewById<TextView>(R.id.tvSub).text = Validar.telefoneFormatado(p.cliente_telefone) + " · " + getString(R.string.pedido_codigo, p.id)
 
         val lista = findViewById<LinearLayout>(R.id.listaItens)
         lista.removeAllViews()

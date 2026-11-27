@@ -106,7 +106,10 @@ class StatusStepperView @JvmOverloads constructor(c: Context, a: AttributeSet? =
         super.onDraw(canvas)
         val n = rotulos.size
         val raio = dp(13f)
-        val margem = raio + dp(10f)
+        texto.textSize = dp(12f)
+        texto.isFakeBoldText = true
+        val maiorRotulo = rotulos.maxOf { texto.measureText(it) }
+        val margem = maxOf(raio + dp(10f), maiorRotulo / 2 + dp(4f))
         val y = dp(18f)
         val passo = (width - 2 * margem) / (n - 1)
         linha.strokeWidth = dp(4f)

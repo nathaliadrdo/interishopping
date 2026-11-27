@@ -3,6 +3,8 @@
     <style name="Theme.InteriShopping" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/verde_pinheiro</item>
         <item name="colorOnPrimary">@color/sobre_verde</item>
+        <item name="colorSecondaryContainer">@color/menta</item>
+        <item name="colorOnSecondaryContainer">@color/verde_texto</item>
         <item name="android:statusBarColor">@color/verde_pinheiro</item>
         <item name="android:windowBackground">@color/nevoa</item>
     </style>

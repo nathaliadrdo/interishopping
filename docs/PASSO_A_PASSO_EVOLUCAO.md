@@ -143,3 +143,14 @@ Todos os textos novos existem em português, inglês e espanhol.
 | Defeito | Correção | Arquivo |
 |---|---|---|
 | Girar a tela, trocar o tema ou o idioma durante um novo pedido apagava os itens adicionados | Os itens (produto, preço e quantidade) são guardados em `onSaveInstanceState` e restaurados quando a tela é recriada; os totais são recalculados | `NovoPedidoActivity.kt` |
+
+### Correções após rodar no emulador (Android 17)
+
+Ao executar o app no emulador com a API local, a equipe encontrou e corrigiu:
+
+1. **Telefone sem formatação** no detalhe e na revisão do pedido: novo `Validar.telefoneFormatado`, que mostra `(11) 98888-1111`.
+2. **Rótulos do andamento cortados** ("Pendente" e "Concluído"): o `StatusStepperView` agora calcula a margem lateral pela largura do maior rótulo.
+3. **Botões lilás**: o tema passou a definir `colorSecondaryContainer` (menta) e `colorOnSecondaryContainer` (verde), deixando botões tonais e chips na cor da marca.
+4. **Preço como "6.00"** ao editar produto: novo `Validar.valorEdicao`, que mostra `6,00`.
+5. **"Entrega: R$: R$ 0,00"** duplicado na revisão do pedido: as linhas de entrega, desconto e pagamento usam as strings de recurso corretas.
+6. **App sem acesso à API no Android 17**: com `targetSdk 37` o sistema bloqueia a rede local (10.0.2.2). O `targetSdk` voltou para 36.

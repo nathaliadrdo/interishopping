@@ -30,7 +30,7 @@ class ProdutoFormActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvTitulo).setText(R.string.titulo_editar_produto)
             etNome.setText(intent.getStringExtra("nome"))
             etCategoria.setText(intent.getStringExtra("categoria"))
-            etPreco.setText(intent.getStringExtra("preco"))
+            etPreco.setText(Validar.valorEdicao(intent.getStringExtra("preco")))
             etEstoque.setText(intent.getIntExtra("estoque", 0).toString())
         }
 

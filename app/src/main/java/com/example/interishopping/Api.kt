@@ -174,6 +174,11 @@ object Validar {
     const val VALOR_MAXIMO = 99_999_999.99
     const val ESTOQUE_MAXIMO = 1_000_000
     fun valor(s: String): Double? = s.trim().replace(",", ".").toDoubleOrNull()?.takeIf { it >= 0 && it <= VALOR_MAXIMO }
+    fun telefoneFormatado(s: String): String {
+        val d = s.filter { it.isDigit() }
+        return if (d.length == 11) "(${d.substring(0, 2)}) ${d.substring(2, 7)}-${d.substring(7)}" else s
+    }
+    fun valorEdicao(s: String?): String = String.format(Locale("pt", "BR"), "%.2f", numero(s))
     fun moeda(v: Double): String = "R$ " + String.format(Locale("pt", "BR"), "%.2f", v)
     fun numero(s: String?): Double = s?.toDoubleOrNull() ?: 0.0
 }

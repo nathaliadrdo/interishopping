@@ -145,13 +145,13 @@ class NovoPedidoActivity : AppCompatActivity() {
         val sub = itens.sumOf { Validar.numero(it.first.preco) * it.second }
         val total = (sub + entrega - desconto).coerceAtLeast(0.0)
         val resumo = buildString {
-            appendLine(getString(R.string.revisar_cliente, nome, whats))
+            appendLine(getString(R.string.revisar_cliente, nome, Validar.telefoneFormatado(whats)))
             appendLine()
             itens.forEach { (p, q) -> appendLine("• ${p.nome} × $q = " + Validar.moeda(Validar.numero(p.preco) * q)) }
             appendLine()
-            appendLine(getString(R.string.hint_entrega) + ": " + Validar.moeda(entrega))
-            if (desconto > 0) appendLine(getString(R.string.hint_desconto) + ": -" + Validar.moeda(desconto))
-            appendLine(getString(R.string.hint_pagamento) + ": " + pagamento)
+            appendLine(getString(R.string.detalhe_entrega) + ": " + Validar.moeda(entrega))
+            if (desconto > 0) appendLine(getString(R.string.desconto) + ": -" + Validar.moeda(desconto))
+            appendLine(getString(R.string.detalhe_pagamento, pagamento))
             append(getString(R.string.total) + ": " + Validar.moeda(total))
         }
         val botao = findViewById<MaterialButton>(R.id.btnSalvarPedido)
