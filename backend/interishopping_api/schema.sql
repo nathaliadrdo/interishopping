@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS usuario (
     email       VARCHAR(120) NOT NULL UNIQUE,
     telefone    VARCHAR(11)  NOT NULL UNIQUE,
     senha_hash  VARCHAR(255) NOT NULL,
+    token       CHAR(64) NULL UNIQUE,
     criado_em   TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

@@ -32,9 +32,10 @@ com_erro_tratado(function () use ($uid) {
     $v->execute(['u' => $uid]);
     $mapa = [];
     foreach ($v->fetchAll() as $r) $mapa[$r['dia']] = (float)$r['total'];
+    $hojeBanco = new DateTime($db->query('SELECT CURDATE()')->fetchColumn());
     $semana = [];
     for ($i = 6; $i >= 0; $i--) {
-        $d = new DateTime("-$i day");
+        $d = (clone $hojeBanco)->modify("-$i day");
         $chave = $d->format('Y-m-d');
         $semana[] = ['dia' => (int)$d->format('N'), 'total' => $mapa[$chave] ?? 0];
     }

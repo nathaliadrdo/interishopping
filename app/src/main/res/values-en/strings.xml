@@ -151,4 +151,7 @@
     <string name="dlg_descartar_msg">What you filled in on this screen will be lost.</string>
     <string name="btn_descartar">Leave</string>
     <string name="btn_continuar_editando">Keep editing</string>
+    <string name="msg_sessao_expirada">Your session has expired. Please sign in again.</string>
+    <string name="msg_resposta_invalida">The server sent an unexpected response. Try again; if it persists, check the API.</string>
+    <string name="voltar_pedidos">← Orders</string>
 </resources>

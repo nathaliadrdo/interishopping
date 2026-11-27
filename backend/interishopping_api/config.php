@@ -1,4 +1,5 @@
 <?php
+ini_set('display_errors', '0');
 if (file_exists(__DIR__ . '/config.local.php')) {
     require __DIR__ . '/config.local.php';
 }
@@ -37,10 +38,26 @@ function campo($nome) {
     return trim((string)($_POST[$nome] ?? ''));
 }
 
+function usuario_autenticado() {
+    static $uid = null;
+    if ($uid !== null) return $uid;
+    $token = trim((string)($_SERVER['HTTP_X_AUTH_TOKEN'] ?? ''));
+    if (!preg_match('/^[a-f0-9]{64}$/', $token)) json_out(['error' => 'Sessão inválida', 'sessao' => true], 401);
+    try {
+        $st = pdo()->prepare('SELECT id FROM usuario WHERE token = :t LIMIT 1');
+        $st->execute(['t' => hash('sha256', $token)]);
+        $id = $st->fetchColumn();
+    } catch (PDOException $e) {
+        error_log('[InteriShopping] ' . $e->getMessage());
+        json_out(['error' => 'Erro no servidor'], 500);
+    }
+    if (!$id) json_out(['error' => 'Sessão inválida', 'sessao' => true], 401);
+    $uid = (int)$id;
+    return $uid;
+}
+
 function usuario_id_post() {
-    $id = campo('usuario_id');
-    if (!ctype_digit($id) || (int)$id <= 0) json_out(['error' => 'Usuário inválido'], 400);
-    return (int)$id;
+    return usuario_autenticado();
 }
 
 function com_erro_tratado(callable $fn) {
@@ -53,9 +70,18 @@ function com_erro_tratado(callable $fn) {
 }
 
 function usuario_id_get() {
-    $id = (string)($_GET['usuario_id'] ?? '');
-    if (!ctype_digit($id) || (int)$id <= 0) json_out(['error' => 'Usuário inválido'], 400);
-    return (int)$id;
+    return usuario_autenticado();
+}
+
+const VALOR_MAXIMO = 99999999.99;
+const ESTOQUE_MAXIMO = 1000000;
+
+function valor_ok($s) {
+    return is_string($s) && preg_match('/^\d{1,8}(\.\d{1,2})?$/', $s) && (float)$s <= VALOR_MAXIMO;
+}
+
+function estoque_ok($s) {
+    return is_string($s) && preg_match('/^\d{1,7}$/', $s) && (int)$s <= ESTOQUE_MAXIMO;
 }
 
 const STATUS_PEDIDO = ['pendente', 'em_producao', 'a_caminho', 'finalizado'];

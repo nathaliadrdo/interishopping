@@ -126,7 +126,7 @@ Cada gráfico é uma `View` com `onDraw(canvas)`.
 |---|---|---|
 | SQL injection | PDO com consultas preparadas e `EMULATE_PREPARES = false` | Nenhum conhecido no código escrito |
 | Senhas | `password_hash`/`password_verify` | Sem bloqueio por tentativas |
-| Identificação do usuário | `usuario_id` enviado pelo app | Quem souber a API pode informar outro id; o correto é token (JWT) |
+| Identificação do usuário | Token de sessão aleatório (64 hex) gerado no login, guardado no banco só como hash SHA-256 e enviado no cabeçalho `X-Auth-Token`; a API ignora o `usuario_id` enviado | Um novo login invalida o token anterior; não há expiração por tempo |
 | Transporte | HTTP no XAMPP local | Em produção, HTTPS |
 | Credenciais do banco | `config.local.php` fora do código versionado | O arquivo precisa ficar fora do repositório |
 | Preço do pedido | Calculado no servidor | n/a |

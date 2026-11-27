@@ -103,7 +103,7 @@ Primeiro foi feita uma **prévia de design** (Início, Pedidos, Catálogo, Detal
 
 ## O que ainda não está feito
 
-Autenticação por token (JWT); bloqueio após tentativas de login erradas; recuperação de senha; envio automático pela API oficial do WhatsApp; fontes Bricolage Grotesque e Figtree dentro do app (usa a fonte padrão do Android); logotipo; testes automatizados; execução e prints reais das telas novas (dependem de rodar o app).
+Bloqueio após tentativas de login erradas; recuperação de senha; envio automático pela API oficial do WhatsApp; fontes Bricolage Grotesque e Figtree dentro do app (usa a fonte padrão do Android); logotipo; testes automatizados; execução e prints reais das telas novas (dependem de rodar o app).
 
 ## Etapa 4: melhorias a partir dos testes com usuários
 
@@ -118,3 +118,17 @@ Os testes (3 stakeholders com SUS e 10 pessoas com escala Likert) apontaram cinc
 | "Textos e ícones poderiam ter mais destaque" | Textos pequenos passaram de 12sp para 13sp, inclusive na barra de navegação | layouts e `themes.xml` |
 
 Todos os textos novos existem em português, inglês e espanhol.
+
+## Etapa 4: correções da revisão de qualidade (QA)
+
+| Defeito encontrado | Correção | Arquivos |
+|---|---|---|
+| A API confiava no `usuario_id` enviado: qualquer um lia ou alterava dados de outro usuário | Login gera um token aleatório; o banco guarda só o hash; todas as rotas identificam o usuário pelo cabeçalho `X-Auth-Token` e respondem 401 se ele for inválido; o app envia o token automaticamente e volta ao login se a sessão expirar | `config.php`, `login.php`, `produtos.php`, `schema.sql`, `migracao_etapa4.sql`, `Api.kt`, `LoginActivity.kt` |
+| O mesmo produto repetido no pedido burlava a checagem de estoque | Quantidades do mesmo produto são somadas antes de validar | `criar_pedido.php` |
+| Toque duplo em "Salvar pedido" podia gravar o pedido duas vezes | Botão desativado enquanto a revisão está aberta | `NovoPedidoActivity.kt` |
+| Gráfico da semana dependia do fuso do PHP | Os dias são calculados a partir da data do banco | `dashboard.php` |
+| Android 15+ desenha por baixo das barras do sistema | Todas as telas aplicam o espaço das barras (`ajustarBarrasDoSistema`) | `Nav.kt` e Activities |
+| "Cadastre produtos" aparecia antes de o catálogo carregar | O catálogo é carregado (ou recarregado) antes de abrir a lista | `NovoPedidoActivity.kt` |
+| "← Pedidos" fixo, sem tradução | Texto movido para `strings.xml` nos 3 idiomas | `activity_pedido_detalhe.xml`, `strings.xml` |
+| Resposta fora do formato aparecia como "Sem conexão" | Mensagem própria; avisos do PHP não são mais impressos na resposta | `Api.kt`, `config.php` |
+| Valores acima do limite do banco davam "Erro no servidor" | Limites validados (preço/entrega/desconto até 99.999.999,99; estoque até 1.000.000; categoria até 60 letras) | `config.php`, `incluir_produto.php`, `editar_produto.php`, `criar_pedido.php`, `Api.kt`, `ProdutoFormActivity.kt` |

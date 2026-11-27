@@ -151,4 +151,7 @@
     <string name="dlg_descartar_msg">Lo que completó en esta pantalla se perderá.</string>
     <string name="btn_descartar">Salir</string>
     <string name="btn_continuar_editando">Seguir editando</string>
+    <string name="msg_sessao_expirada">Su sesión expiró. Inicie sesión de nuevo.</string>
+    <string name="msg_resposta_invalida">El servidor respondió de forma inesperada. Intente de nuevo; si continúa, revise la API.</string>
+    <string name="voltar_pedidos">← Pedidos</string>
 </resources>

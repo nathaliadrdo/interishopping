@@ -10,6 +10,7 @@ class InicioActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_inicio)
+        ajustarBarrasDoSistema()
         Nav.configurar(this, Aba.INICIO)
 
         val nome = Session.nome(this).substringBefore(' ')

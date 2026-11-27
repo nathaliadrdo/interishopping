@@ -1,8 +1,7 @@
 <?php
 require __DIR__ . '/config.php';
 
-$uid = $_GET['usuario_id'] ?? '';
-if (!ctype_digit((string)$uid) || (int)$uid <= 0) json_out(['error' => 'Usuário inválido'], 400);
+$uid = usuario_id_get();
 $q = trim((string)($_GET['q'] ?? ''));
 
 com_erro_tratado(function () use ($uid, $q) {

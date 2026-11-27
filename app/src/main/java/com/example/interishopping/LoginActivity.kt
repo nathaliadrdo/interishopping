@@ -12,6 +12,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+        ajustarBarrasDoSistema()
 
         val tilLogin = findViewById<TextInputLayout>(R.id.tilLogin)
         val tilSenha = findViewById<TextInputLayout>(R.id.tilSenha)
@@ -31,7 +32,7 @@ class LoginActivity : AppCompatActivity() {
             ApiClient.service.login(login, senha).executar(
                 ctx = this,
                 onOk = { resp ->
-                    Session.salvar(this, resp.usuario_id, resp.nome)
+                    Session.salvar(this, resp.usuario_id, resp.nome, resp.token)
                     startActivity(Intent(this, InicioActivity::class.java))
                     finish()
                 },

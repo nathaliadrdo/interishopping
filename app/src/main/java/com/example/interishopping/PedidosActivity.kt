@@ -18,6 +18,7 @@ class PedidosActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pedidos)
+        ajustarBarrasDoSistema()
         Nav.configurar(this, Aba.PEDIDOS)
 
         adapter = PedidoAdapter(

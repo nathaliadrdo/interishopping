@@ -37,3 +37,21 @@ object Nav {
         activity.startActivity(intent)
     }
 }
+
+fun Activity.ajustarBarrasDoSistema() {
+    val raiz = (findViewById<android.view.ViewGroup>(android.R.id.content)).getChildAt(0) ?: return
+    val escuro = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+        android.content.res.Configuration.UI_MODE_NIGHT_YES
+    if (android.os.Build.VERSION.SDK_INT >= 35) {
+        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = !escuro
+            isAppearanceLightNavigationBars = !escuro
+        }
+    }
+    val inicio = intArrayOf(raiz.paddingLeft, raiz.paddingTop, raiz.paddingRight, raiz.paddingBottom)
+    androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(raiz) { v, insets ->
+        val b = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.ime())
+        v.setPadding(inicio[0] + b.left, inicio[1] + b.top, inicio[2] + b.right, inicio[3] + b.bottom)
+        insets
+    }
+}

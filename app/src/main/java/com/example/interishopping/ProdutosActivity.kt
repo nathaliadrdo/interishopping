@@ -19,6 +19,7 @@ class ProdutosActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_produtos)
+        ajustarBarrasDoSistema()
         Nav.configurar(this, Aba.CATALOGO)
 
         adapter = ProdutoAdapter(

@@ -20,18 +20,19 @@ import org.json.JSONObject
 import java.util.Locale
 
 class NovoPedidoActivity : AppCompatActivity() {
-    private var catalogo: List<Produto> = emptyList()
+    private var catalogo: List<Produto>? = null
     private val itens = mutableListOf<Pair<Produto, Int>>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_novo_pedido)
+        ajustarBarrasDoSistema()
         findViewById<TextView>(R.id.tvVoltar).setOnClickListener { sairComCuidado() }
         onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = sairComCuidado()
         })
 
-        ApiClient.service.listarProdutos(Session.usuarioId(this), "").executar(this, onOk = { catalogo = it })
+        carregarCatalogo()
 
         findViewById<MaterialButton>(R.id.btnAdicionarItem).setOnClickListener { escolherProduto() }
         findViewById<TextInputEditText>(R.id.etEntrega).doAfterTextChanged { atualizarTotais() }
@@ -40,8 +41,13 @@ class NovoPedidoActivity : AppCompatActivity() {
         atualizarTotais()
     }
 
+    private fun carregarCatalogo(depois: (() -> Unit)? = null) {
+        ApiClient.service.listarProdutos(Session.usuarioId(this), "").executar(this, onOk = { catalogo = it; depois?.invoke() })
+    }
+
     private fun escolherProduto() {
-        val disponiveis = catalogo.filter { it.estoque > 0 }
+        val lista = catalogo ?: run { carregarCatalogo { escolherProduto() }; return }
+        val disponiveis = lista.filter { it.estoque > 0 }
         if (disponiveis.isEmpty()) { Toast.makeText(this, R.string.msg_cadastre_produtos, Toast.LENGTH_LONG).show(); return }
         AlertDialog.Builder(this).setTitle(R.string.dlg_escolher_produto)
             .setItems(disponiveis.map { "${it.nome} · ${Validar.moeda(Validar.numero(it.preco))}" }.toTypedArray()) { _, i ->
@@ -123,9 +129,13 @@ class NovoPedidoActivity : AppCompatActivity() {
             appendLine(getString(R.string.hint_pagamento) + ": " + pagamento)
             append(getString(R.string.total) + ": " + Validar.moeda(total))
         }
+        val botao = findViewById<MaterialButton>(R.id.btnSalvarPedido)
+        botao.isEnabled = false
         AlertDialog.Builder(this).setTitle(R.string.dlg_revisar_titulo).setMessage(resumo)
             .setPositiveButton(R.string.btn_confirmar_salvar) { _, _ -> enviar(nome, whats, entrega, desconto, pagamento) }
-            .setNegativeButton(R.string.btn_corrigir, null).show()
+            .setNegativeButton(R.string.btn_corrigir) { _, _ -> botao.isEnabled = true }
+            .setOnCancelListener { botao.isEnabled = true }
+            .show()
     }
 
     private fun enviar(nome: String, whats: String, entrega: Double, desconto: Double, pagamento: String) {

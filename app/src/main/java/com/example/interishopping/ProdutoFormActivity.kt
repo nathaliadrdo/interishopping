@@ -13,6 +13,7 @@ class ProdutoFormActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_produto_form)
+        ajustarBarrasDoSistema()
 
         
         val id = intent.getIntExtra("id", 0)
@@ -51,7 +52,7 @@ class ProdutoFormActivity : AppCompatActivity() {
             val nome = etNome.text?.toString()?.trim().orEmpty()
             val categoria = etCategoria.text?.toString()?.trim().orEmpty()
             val preco = Validar.valor(etPreco.text?.toString().orEmpty())
-            val estoque = etEstoque.text?.toString()?.trim()?.toIntOrNull()?.takeIf { it >= 0 }
+            val estoque = etEstoque.text?.toString()?.trim()?.toIntOrNull()?.takeIf { it in 0..Validar.ESTOQUE_MAXIMO }
 
             tilNome.error = if (nome.isEmpty()) getString(R.string.err_nome_produto) else null
             tilPreco.error = if (preco == null) getString(R.string.err_preco) else null

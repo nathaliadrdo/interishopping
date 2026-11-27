@@ -36,11 +36,10 @@
                     android:gravity="center_vertical"
                     android:paddingStart="8dp"
         android:paddingEnd="8dp"
-                    android:text="← Pedidos"
+                    android:text="@string/voltar_pedidos"
                     android:textColor="@color/sobre_verde_suave"
                     android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText" />
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

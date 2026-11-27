@@ -22,6 +22,7 @@ class PedidoDetalheActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pedido_detalhe)
+        ajustarBarrasDoSistema()
         findViewById<TextView>(R.id.tvVoltar).setOnClickListener { finish() }
 
         findViewById<ChipGroup>(R.id.chipsStatus).setOnCheckedStateChangeListener { _, ids ->

@@ -26,7 +26,7 @@ data class Produto(
     val estoque: Int
 )
 
-data class LoginResp(val usuario_id: Int, val nome: String)
+data class LoginResp(val usuario_id: Int, val nome: String, val token: String)
 data class ApiResp(val status: String?, val id: Int?, val error: String?)
 
 data class Cliente(val id: Int, val nome: String, val telefone: String, val pedidos: Int, val total_gasto: String)
@@ -128,9 +128,15 @@ interface ApiService {
 object ApiClient {
     const val BASE_URL = "http://10.0.2.2/interishopping_api/"
 
+    @Volatile var token: String = ""
+
     val service: ApiService by lazy {
         val log = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC }
         val client = OkHttpClient.Builder()
+            .addInterceptor { cadeia ->
+                val req = cadeia.request()
+                cadeia.proceed(if (token.isEmpty()) req else req.newBuilder().header("X-Auth-Token", token).build())
+            }
             .addInterceptor(log)
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
@@ -146,13 +152,18 @@ object ApiClient {
 
 object Session {
     private const val PREFS = "interishopping_session"
-    fun salvar(ctx: Context, usuarioId: Int, nome: String) {
+    fun salvar(ctx: Context, usuarioId: Int, nome: String, token: String) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-            .putInt("usuario_id", usuarioId).putString("nome", nome).apply()
+            .putInt("usuario_id", usuarioId).putString("nome", nome).putString("token", token).apply()
+        ApiClient.token = token
     }
+    fun token(ctx: Context): String = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("token", "").orEmpty()
     fun usuarioId(ctx: Context): Int = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("usuario_id", 0)
     fun nome(ctx: Context): String = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("nome", "").orEmpty()
-    fun sair(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply()
+    fun sair(ctx: Context) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().apply()
+        ApiClient.token = ""
+    }
 }
 
 object Validar {
@@ -160,16 +171,17 @@ object Validar {
         val d = s.filter { it.isDigit() }
         return d.length == 11 && d[2] == '9'
     }
-    fun valor(s: String): Double? = s.trim().replace(",", ".").toDoubleOrNull()?.takeIf { it >= 0 }
+    const val VALOR_MAXIMO = 99_999_999.99
+    const val ESTOQUE_MAXIMO = 1_000_000
+    fun valor(s: String): Double? = s.trim().replace(",", ".").toDoubleOrNull()?.takeIf { it >= 0 && it <= VALOR_MAXIMO }
     fun moeda(v: Double): String = "R$ " + String.format(Locale("pt", "BR"), "%.2f", v)
     fun numero(s: String?): Double = s?.toDoubleOrNull() ?: 0.0
 }
 
-fun <T> Response<T>.mensagemErro(ctx: Context): String {
-    val corpo = try { org.json.JSONObject(errorBody()?.string().orEmpty()) } catch (e: Exception) { org.json.JSONObject() }
+fun <T> Response<T>.mensagemErro(ctx: Context, corpo: org.json.JSONObject): String {
     val erro = corpo.optString("error")
     return when (code()) {
-        401 -> ctx.getString(R.string.msg_login_invalido)
+        401 -> if (corpo.has("sessao")) ctx.getString(R.string.msg_sessao_expirada) else ctx.getString(R.string.msg_login_invalido)
         409 -> when {
             corpo.has("produto") -> ctx.getString(R.string.msg_estoque_produto, corpo.optString("produto"), corpo.optInt("disponivel"))
             erro.contains("Estoque", ignoreCase = true) -> ctx.getString(R.string.msg_estoque_insuficiente)
@@ -182,17 +194,26 @@ fun <T> Response<T>.mensagemErro(ctx: Context): String {
 }
 
 fun <T> Call<T>.executar(ctx: Context, onOk: (T) -> Unit, onFim: () -> Unit = {}) {
+    if (ApiClient.token.isEmpty()) ApiClient.token = Session.token(ctx)
     enqueue(object : Callback<T> {
         override fun onResponse(call: Call<T>, response: Response<T>) {
             onFim()
             val corpo = response.body()
-            if (response.isSuccessful && corpo != null) onOk(corpo)
-            else Toast.makeText(ctx, response.mensagemErro(ctx), Toast.LENGTH_LONG).show()
+            if (response.isSuccessful && corpo != null) { onOk(corpo); return }
+            val erro = try { org.json.JSONObject(response.errorBody()?.string().orEmpty()) } catch (e: Exception) { org.json.JSONObject() }
+            Toast.makeText(ctx, response.mensagemErro(ctx, erro), Toast.LENGTH_LONG).show()
+            if (response.code() == 401 && erro.has("sessao")) {
+                Session.sair(ctx)
+                ctx.startActivity(android.content.Intent(ctx, LoginActivity::class.java)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK))
+            }
         }
 
         override fun onFailure(call: Call<T>, t: Throwable) {
             onFim()
-            Toast.makeText(ctx, ctx.getString(R.string.msg_sem_conexao), Toast.LENGTH_LONG).show()
+            val semRede = t is java.net.SocketException || t is java.net.UnknownHostException || t is java.io.InterruptedIOException
+            val msg = if (semRede) R.string.msg_sem_conexao else R.string.msg_resposta_invalida
+            Toast.makeText(ctx, ctx.getString(msg), Toast.LENGTH_LONG).show()
         }
     })
 }

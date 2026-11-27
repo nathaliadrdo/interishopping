@@ -8,7 +8,7 @@ $cat  = campo('categoria');
 $preco = campo('preco');
 $est  = campo('estoque');
 
-if ($nome === '' || mb_strlen($nome) > 150 || !is_numeric($preco) || (float)$preco < 0 || !ctype_digit($est)) {
+if ($nome === '' || mb_strlen($nome) > 150 || mb_strlen($cat) > 60 || !valor_ok($preco) || !estoque_ok($est)) {
     json_out(['error' => 'Dados inválidos'], 400);
 }
 

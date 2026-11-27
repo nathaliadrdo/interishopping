@@ -11,9 +11,8 @@ $pagamento = campo('pagamento');
 $itens = json_decode((string)($_POST['itens'] ?? '[]'), true);
 
 if ($nome === '' || mb_strlen($nome) > 100 || !telefone_ok($tel)
-    || !is_numeric($entrega) || (float)$entrega < 0
-    || !is_numeric($desconto) || (float)$desconto < 0
-    || !is_array($itens) || count($itens) === 0 || mb_strlen($pagamento) > 30) {
+    || !valor_ok($entrega) || !valor_ok($desconto)
+    || !is_array($itens) || count($itens) === 0 || count($itens) > 100 || mb_strlen($pagamento) > 30) {
     json_out(['error' => 'Dados inválidos'], 400);
 }
 
@@ -32,12 +31,17 @@ try {
         $clienteId = (int)$db->lastInsertId();
     }
 
+    $porProduto = [];
+    foreach ($itens as $it) {
+        $pid = is_array($it) ? (int)($it['produto_id'] ?? 0) : 0;
+        $qtd = is_array($it) ? (int)($it['quantidade'] ?? 0) : 0;
+        if ($pid <= 0 || $qtd <= 0 || $qtd > ESTOQUE_MAXIMO) { $db->rollBack(); json_out(['error' => 'Item inválido'], 400); }
+        $porProduto[$pid] = ($porProduto[$pid] ?? 0) + $qtd;
+    }
+
     $subtotal = 0.0;
     $linhas = [];
-    foreach ($itens as $it) {
-        $pid = (int)($it['produto_id'] ?? 0);
-        $qtd = (int)($it['quantidade'] ?? 0);
-        if ($pid <= 0 || $qtd <= 0) { $db->rollBack(); json_out(['error' => 'Item inválido'], 400); }
+    foreach ($porProduto as $pid => $qtd) {
         $p = $db->prepare('SELECT nome, preco, estoque FROM produto WHERE id = :id AND usuario_id = :u AND ativo = 1 FOR UPDATE');
         $p->execute(['id' => $pid, 'u' => $uid]);
         $prod = $p->fetch();

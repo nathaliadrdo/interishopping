@@ -41,6 +41,7 @@ O projeto no seu computador já está atualizado com o código final, em `Docume
 2. Preencha host, porta, usuário e senha (os mesmos do `config.local.php`) e clique em **Test** e depois em **Connect**.
 3. **Só no banco local:** crie o banco, rodando `CREATE DATABASE interishopping CHARACTER SET utf8mb4;` e depois selecione-o.
 4. **File > Open** > `schema.sql` > **Run** (ou Ctrl+Enter). Isso cria as tabelas `usuario`, `cliente`, `produto`, `pedido` e `item_pedido`.
+   - **Se as tabelas já existiam antes desta versão:** rode também `migracao_etapa4.sql` uma única vez. Ele cria a coluna `token` usada no login; sem ela, nenhum login funciona.
 5. **Opcional, para a demonstração:** depois de criar sua conta no app, rode `dados_exemplo.sql`. Ele cria produtos, clientes e pedidos de exemplo. Se o `id` da sua conta na tabela `usuario` não for 1, troque `SET @uid = 1;` no início do arquivo.
 
 ## 4. Testar a API no navegador
@@ -242,4 +243,4 @@ Mensagens automáticas, uma por status:
 
 ## 19. Limites desta versão
 
-O WhatsApp abre com o texto pronto, mas o envio é manual (a API oficial do WhatsApp Business fica para uma versão futura). Também ficam para versões futuras a recuperação de senha e o login por token. A conexão usa HTTP local (XAMPP); em produção seria HTTPS.
+O WhatsApp abre com o texto pronto, mas o envio é manual (a API oficial do WhatsApp Business fica para uma versão futura). Também fica para uma versão futura a recuperação de senha. A conexão usa HTTP local (XAMPP); em produção seria HTTPS.

@@ -18,6 +18,7 @@ class ClientesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_clientes)
+        ajustarBarrasDoSistema()
         Nav.configurar(this, Aba.CLIENTES)
         findViewById<RecyclerView>(R.id.rvClientes).apply { layoutManager = LinearLayoutManager(context); adapter = this@ClientesActivity.adapter }
         findViewById<EditText>(R.id.etBusca).setOnEditorActionListener { _, acao, _ ->

@@ -28,7 +28,7 @@ Aplicativo Android (Kotlin) para microempreendedores gerenciarem pedidos, catál
 
 1. Abra o **Beekeeper Studio** > **New Connection** > tipo **MySQL**.
 2. Preencha host, porta, usuário, senha e banco (os mesmos do `config.local.php`) > **Test** > **Connect**.
-3. Abra `schema.sql` (File > Open) e clique em **Run** (ou Ctrl+Enter). Ele cria `usuario`, `cliente`, `produto`, `pedido` e `item_pedido`. Pode rodar de novo sem problema (`CREATE TABLE IF NOT EXISTS`).
+3. Abra `schema.sql` (File > Open) e clique em **Run** (ou Ctrl+Enter). Ele cria `usuario`, `cliente`, `produto`, `pedido` e `item_pedido`. Pode rodar de novo sem problema (`CREATE TABLE IF NOT EXISTS`). **Se as tabelas já existiam antes desta versão, rode também `migracao_etapa4.sql` uma única vez** (cria a coluna `token` do login).
 4. **Opcional:** crie sua conta pelo app primeiro e confira o `id` dela na tabela `usuario`; se não for `1`, troque `SET @uid = 1;` no início de `dados_exemplo.sql` e rode o arquivo. Ele insere 4 produtos, 3 clientes e 3 pedidos **fictícios** para o painel já nascer com números.
 
 ## 3. Testar a API pelo navegador
