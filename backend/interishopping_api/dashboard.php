@@ -9,7 +9,7 @@ com_erro_tratado(function () use ($uid) {
     $f = $db->prepare('SELECT
             COALESCE(SUM(CASE WHEN DATE_FORMAT(criado_em, "%Y-%m") = DATE_FORMAT(CURDATE(), "%Y-%m") THEN total END), 0) AS mes,
             COALESCE(SUM(CASE WHEN DATE_FORMAT(criado_em, "%Y-%m") = DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL 1 MONTH), "%Y-%m") THEN total END), 0) AS mes_anterior
-          FROM pedido WHERE usuario_id = :u');
+          FROM pedido WHERE usuario_id = :u AND status = \'finalizado\'');
     $f->execute(['u' => $uid]);
     $fat = $f->fetch();
 
@@ -27,7 +27,7 @@ com_erro_tratado(function () use ($uid) {
     $baixo = (int)$e->fetchColumn();
 
     $v = $db->prepare('SELECT DATE(criado_em) AS dia, SUM(total) AS total
-                         FROM pedido WHERE usuario_id = :u AND criado_em >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                         FROM pedido WHERE usuario_id = :u AND status = \'finalizado\' AND criado_em >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
                         GROUP BY DATE(criado_em)');
     $v->execute(['u' => $uid]);
     $mapa = [];

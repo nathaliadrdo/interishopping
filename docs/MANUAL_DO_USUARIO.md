@@ -135,8 +135,8 @@ Cada campo com problema mostra o erro logo abaixo dele. Se o e-mail ou o telefon
 Mostra como está o seu negócio:
 
 - **Saudação** com seu nome. A bolinha com sua inicial leva ao Perfil.
-- **Faturamento do mês**, com a variação em relação ao mês anterior (ex.: "+12% vs. mês anterior").
-- **Gráfico de barras dos últimos 7 dias:** valor vendido por dia, com o valor em reais em cima de cada barra. A barra mais escura é o melhor dia.
+- **Faturamento do mês**, somando **só os pedidos concluídos**, com a variação em relação ao mês anterior (ex.: "+12% vs. mês anterior").
+- **Gráfico de barras dos últimos 7 dias:** faturamento por dia (só pedidos concluídos), com o valor em reais em cima de cada barra. A barra mais escura é o melhor dia.
 - **Três cartões:** pedidos de hoje, pedidos a caminho e produtos com **estoque baixo** (menos de 5 unidades).
 - **Gráfico de rosca:** quantos pedidos há em cada etapa (Pendente, Em produção, A caminho, Concluído), com quantidade e porcentagem na legenda. O número no centro é o total.
 
@@ -187,6 +187,7 @@ Se não houver estoque suficiente, o app diz exatamente o problema, por exemplo:
   - A **mensagem para o cliente** logo abaixo muda na hora conforme o status escolhido.
   - **Atualizar status** grava a mudança, e o andamento avança.
 - **Enviar pelo WhatsApp:** abre o WhatsApp na conversa do cliente com a mensagem escrita. Você confere e toca em enviar.
+  - Só é possível enviar a mensagem de um status **já salvo**. Se você escolher outro status e ainda não tocou em **Atualizar status**, o botão fica desativado e o app avisa para salvar primeiro. Assim o cliente nunca recebe um aviso diferente do que está registrado.
 
 Mensagens automáticas, uma por status:
 

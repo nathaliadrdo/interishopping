@@ -74,7 +74,7 @@
     <string name="msg_produto_salvo">Product saved!</string>
 
     <string name="saudacao" formatted="true">Hi, %1$s</string>
-    <string name="inicio_faturamento">Revenue this month</string>
+    <string name="inicio_faturamento">Revenue this month (completed orders)</string>
     <string name="inicio_vs_anterior" formatted="true">%1$s vs. last month</string>
     <string name="inicio_sem_comparacao">No previous month to compare</string>
     <string name="inicio_pedidos_hoje">Orders today</string>
@@ -141,7 +141,7 @@
     <string name="cd_andamento" formatted="true">Order progress: %1$s</string>
     <string name="msg_estoque_produto">Not enough stock of %1$s: %2$d unit(s) left. Lower the quantity.</string>
     <string name="msg_nao_encontrado">Item not found. It may have been deleted; go back and refresh.</string>
-    <string name="inicio_grafico_legenda">Amount sold per day over the last 7 days. The darkest bar is the best day.</string>
+    <string name="inicio_grafico_legenda">Revenue per day over the last 7 days, counting completed orders only. The darkest bar is the best day.</string>
     <string name="inicio_rosca_legenda">How many orders are in each stage. The number in the middle is the total.</string>
     <string name="dlg_revisar_titulo">Review the order</string>
     <string name="revisar_cliente">Customer: %1$s (%2$s)</string>
@@ -154,4 +154,5 @@
     <string name="msg_sessao_expirada">Your session has expired. Please sign in again.</string>
     <string name="msg_resposta_invalida">The server sent an unexpected response. Try again; if it persists, check the API.</string>
     <string name="voltar_pedidos">← Orders</string>
+    <string name="dica_salvar_antes">Tap Update status to save it; only then can the message be sent.</string>
 </resources>

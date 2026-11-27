@@ -74,7 +74,7 @@
     <string name="msg_produto_salvo">¡Producto guardado!</string>
 
     <string name="saudacao" formatted="true">Hola, %1$s</string>
-    <string name="inicio_faturamento">Ingresos del mes</string>
+    <string name="inicio_faturamento">Ingresos del mes (pedidos concluidos)</string>
     <string name="inicio_vs_anterior" formatted="true">%1$s vs. mes anterior</string>
     <string name="inicio_sem_comparacao">Sin mes anterior para comparar</string>
     <string name="inicio_pedidos_hoje">Pedidos hoy</string>
@@ -141,7 +141,7 @@
     <string name="cd_andamento" formatted="true">Avance del pedido: %1$s</string>
     <string name="msg_estoque_produto">Stock insuficiente de %1$s: quedan %2$d unidad(es). Reduzca la cantidad.</string>
     <string name="msg_nao_encontrado">Elemento no encontrado. Puede haber sido eliminado; vuelva y actualice la pantalla.</string>
-    <string name="inicio_grafico_legenda">Valor vendido por día en los últimos 7 días. La barra más oscura es el mejor día.</string>
+    <string name="inicio_grafico_legenda">Ingresos por día en los últimos 7 días, contando solo pedidos concluidos. La barra más oscura es el mejor día.</string>
     <string name="inicio_rosca_legenda">Cuántos pedidos hay en cada etapa. El número del centro es el total.</string>
     <string name="dlg_revisar_titulo">Revise el pedido</string>
     <string name="revisar_cliente">Cliente: %1$s (%2$s)</string>
@@ -154,4 +154,5 @@
     <string name="msg_sessao_expirada">Su sesión expiró. Inicie sesión de nuevo.</string>
     <string name="msg_resposta_invalida">El servidor respondió de forma inesperada. Intente de nuevo; si continúa, revise la API.</string>
     <string name="voltar_pedidos">← Pedidos</string>
+    <string name="dica_salvar_antes">Toque en Actualizar estado para guardarlo; solo entonces se puede enviar el mensaje.</string>
 </resources>

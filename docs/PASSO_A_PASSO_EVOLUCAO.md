@@ -132,3 +132,9 @@ Todos os textos novos existem em português, inglês e espanhol.
 | "← Pedidos" fixo, sem tradução | Texto movido para `strings.xml` nos 3 idiomas | `activity_pedido_detalhe.xml`, `strings.xml` |
 | Resposta fora do formato aparecia como "Sem conexão" | Mensagem própria; avisos do PHP não são mais impressos na resposta | `Api.kt`, `config.php` |
 | Valores acima do limite do banco davam "Erro no servidor" | Limites validados (preço/entrega/desconto até 99.999.999,99; estoque até 1.000.000; categoria até 60 letras) | `config.php`, `incluir_produto.php`, `editar_produto.php`, `criar_pedido.php`, `Api.kt`, `ProdutoFormActivity.kt` |
+
+### Regras de negócio confirmadas pela equipe
+| Regra | Implementação |
+|---|---|
+| O WhatsApp só envia a mensagem de um status já salvo | "Enviar pelo WhatsApp" fica desativado enquanto o status escolhido difere do salvo, com aviso para tocar em "Atualizar status" (`PedidoDetalheActivity.kt`, `activity_pedido_detalhe.xml`) |
+| O faturamento conta só pedidos concluídos | Faturamento do mês, do mês anterior e o gráfico dos 7 dias filtram `status = 'finalizado'` (`dashboard.php`); textos do Início ajustados nos 3 idiomas |

@@ -31,7 +31,7 @@ class PedidoDetalheActivity : AppCompatActivity() {
         }
         findViewById<MaterialButton>(R.id.btnAtualizar).setOnClickListener { gravarStatus() }
         findViewById<MaterialButton>(R.id.btnEnviarWhats).setOnClickListener {
-            pedido?.let { Whats.abrir(this, it.cliente_telefone, montarMensagem(this, it, statusEscolhido)) }
+            pedido?.let { if (statusEscolhido == statusSalvo) Whats.abrir(this, it.cliente_telefone, montarMensagem(this, it, statusSalvo)) }
         }
 
         val id = intent.getIntExtra("id", 0)
@@ -70,6 +70,9 @@ class PedidoDetalheActivity : AppCompatActivity() {
     private fun atualizarMensagem() {
         val p = pedido ?: return
         findViewById<TextView>(R.id.tvMensagem).text = montarMensagem(this, p, statusEscolhido)
+        val salvo = statusEscolhido == statusSalvo
+        findViewById<MaterialButton>(R.id.btnEnviarWhats).isEnabled = salvo
+        findViewById<TextView>(R.id.tvDicaWhats).setText(if (salvo) R.string.dica_whats else R.string.dica_salvar_antes)
     }
 
     private fun gravarStatus() {
@@ -78,6 +81,7 @@ class PedidoDetalheActivity : AppCompatActivity() {
         ApiClient.service.atualizarStatus(Session.usuarioId(this), p.id, statusEscolhido.chave).executar(this, onOk = {
             statusSalvo = statusEscolhido
             findViewById<StatusStepperView>(R.id.stepper).definir(statusSalvo)
+            atualizarMensagem()
             Toast.makeText(this, R.string.msg_status_atualizado, Toast.LENGTH_SHORT).show()
         })
     }
